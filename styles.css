@@ -167,3 +167,47 @@ footer a{color:var(--ink-soft)}
   .logo small{font-size:6px}
   .hero h1{font-size:clamp(34px,9vw,52px)}
 }
+
+
+/* Real archaeological and Sinai photographs — illustrative reference images */
+.hero{
+  background-image:
+    linear-gradient(90deg,rgba(25,34,41,.88),rgba(34,43,50,.58),rgba(34,43,50,.12)),
+    url("https://upload.wikimedia.org/wikipedia/commons/6/6e/Unique_rock_formations_of_Mt_Sinai..JPG");
+  background-position:center;
+  background-size:cover;
+}
+.photo{
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+.photo.p1{
+  background-image:linear-gradient(0deg,rgba(20,28,32,.58),rgba(20,28,32,.02)),url("https://www.bradshawfoundation.com/bfnews/uploads/sinai2.jpg");
+}
+.photo.p2{
+  background-image:linear-gradient(0deg,rgba(20,28,32,.55),rgba(20,28,32,.02)),url("https://upload.wikimedia.org/wikipedia/commons/6/6e/Unique_rock_formations_of_Mt_Sinai..JPG");
+}
+.photo.p3{
+  background-image:linear-gradient(0deg,rgba(20,28,32,.55),rgba(20,28,32,.02)),url("https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1280%2Cc_scale%2Cq_auto/cnnarabic/2025/09/15/images/309533.jpg");
+}
+.photo.p4{
+  background-image:linear-gradient(0deg,rgba(20,28,32,.55),rgba(20,28,32,.02)),url("https://minio.nplus1.ru/app-images/745549/63d36eb2de77d_img_desktop.jpg");
+}
+.gallery div{
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+.gallery div:first-child{
+  background-image:linear-gradient(0deg,rgba(20,28,32,.58),rgba(20,28,32,.04)),url("https://upload.wikimedia.org/wikipedia/commons/6/6e/Unique_rock_formations_of_Mt_Sinai..JPG");
+}
+.gallery div:nth-child(2){
+  background-image:linear-gradient(0deg,rgba(20,28,32,.58),rgba(20,28,32,.04)),url("https://www.bradshawfoundation.com/bfnews/uploads/sinai2.jpg");
+}
+.gallery div:nth-child(3){
+  background-image:linear-gradient(0deg,rgba(20,28,32,.58),rgba(20,28,32,.04)),url("https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1280%2Cc_scale%2Cq_auto/cnnarabic/2025/09/15/images/309533.jpg");
+}
+.gallery div:nth-child(4){
+  background-image:linear-gradient(0deg,rgba(20,28,32,.58),rgba(20,28,32,.04)),url("https://minio.nplus1.ru/app-images/745549/63d36eb2de77d_img_desktop.jpg");
+}
