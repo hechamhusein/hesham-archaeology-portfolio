@@ -221,3 +221,14 @@ footer a{color:var(--ink-soft)}
 .gallery div:nth-child(2){background-image:linear-gradient(0deg,#1119,transparent),url("assets/sinai-rocks.svg")}
 .gallery div:nth-child(3){background-image:linear-gradient(0deg,#1119,transparent),url("assets/sinai-mountains.svg")}
 .gallery div:nth-child(4){background-image:linear-gradient(0deg,#1119,transparent),url("assets/sinai-hero.svg")}
+
+
+/* GitHub Pages image-path and visibility fix */
+.hero{background-image:linear-gradient(90deg,rgba(25,34,41,.82),rgba(34,43,50,.42)),url("/hesham-archaeology-portfolio/assets/sinai-hero.svg") !important;background-position:center;background-size:cover}
+.photo{height:auto!important;min-height:200px!important;padding:0!important;display:block!important;overflow:hidden}
+.photo img{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:200px!important;min-height:200px!important;object-fit:cover!important}
+.gallery div{position:relative;overflow:hidden;display:flex;align-items:end;min-height:170px;background:#465563!important}
+.gallery div img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.gallery div:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,22,27,.65),transparent 70%);z-index:1;pointer-events:none}
+.gallery div{isolation:isolate}
+.gallery div{font-size:9px;letter-spacing:.15em;color:#fff}
