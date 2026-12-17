@@ -235,3 +235,10 @@ footer a{color:var(--ink-soft)}
 
 /* Personal profile portrait */
 .profile-portrait{margin:28px auto 0;width:min(190px,42vw);text-align:center}.profile-portrait img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 38%;border:4px solid #fff;outline:1px solid #c8a76d;box-shadow:0 8px 22px rgba(29,44,36,.12);border-radius:50%}.profile-portrait figcaption{margin-top:12px;color:#465563;font:600 13px "DM Sans",Arial,sans-serif;letter-spacing:.08em}.rtl .profile-portrait figcaption{font-family:Cairo,sans-serif;letter-spacing:0}
+
+/* Fit the portrait into the marked profile frame */
+#about .split{grid-template-columns:minmax(0,1fr) 230px minmax(0,1fr);gap:28px;align-items:center}
+#about .profile-portrait{margin:0;width:230px;height:210px;justify-self:center;align-self:center}
+#about .profile-portrait img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center 34%;border:0;outline:0;border-radius:0;box-shadow:none}
+#about .profile-portrait figcaption{display:none}
+@media(max-width:800px){#about .split{grid-template-columns:1fr;gap:22px}#about .profile-portrait{width:190px;height:190px;justify-self:center;grid-row:2}}
