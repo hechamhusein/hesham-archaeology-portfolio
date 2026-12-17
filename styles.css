@@ -232,3 +232,6 @@ footer a{color:var(--ink-soft)}
 .gallery div:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,22,27,.65),transparent 70%);z-index:1;pointer-events:none}
 .gallery div{isolation:isolate}
 .gallery div{font-size:9px;letter-spacing:.15em;color:#fff}
+
+/* Personal profile portrait */
+.profile-portrait{margin:42px auto 0;max-width:360px;text-align:center}.profile-portrait img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 38%;border:6px solid #fff;outline:1px solid #c8a76d;box-shadow:0 12px 35px rgba(29,44,36,.14)}.profile-portrait figcaption{margin-top:12px;color:#465563;font:600 13px "DM Sans",Arial,sans-serif;letter-spacing:.08em}.rtl .profile-portrait figcaption{font-family:Cairo,sans-serif;letter-spacing:0}
