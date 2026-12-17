@@ -72,3 +72,98 @@ footer{color:#806d65}
 footer a{color:var(--rock-brown)}
 @media(max-width:800px){nav{background:var(--sand)}}
 @media(max-width:520px){.logo{gap:7px}.logo .name-en,.logo .name-ar{font-size:10px}.logo small{font-size:6px}}
+
+
+/* Academic Classic identity — warm ivory, charcoal, slate and copper */
+:root{
+  --page:#F7F6F2;
+  --surface:#FFFFFF;
+  --surface-soft:#ECEBE6;
+  --ink:#222B32;
+  --ink-soft:#465563;
+  --muted:#68737B;
+  --line:#D9DAD7;
+  --copper:#9A7657;
+  --copper-light:#B18C6C;
+  --copper-pale:#E7D9CC;
+  --night:#222B32;
+  --night-soft:#303B44;
+}
+html{background:var(--page)}
+body{background:var(--page);color:var(--ink)}
+header{background:rgba(247,246,242,.97);border-bottom:1px solid var(--line)}
+.logo{color:var(--ink);white-space:nowrap;gap:9px;letter-spacing:.035em;font-size:11px}
+.logo b{border:1px solid var(--copper);color:var(--copper);padding:8px}
+.logo span{white-space:nowrap;line-height:1.2}
+.logo small{color:var(--muted);font-size:7px;letter-spacing:.12em}
+.logo .name-en,.logo .name-ar{display:block;white-space:nowrap;font-size:11px;line-height:1.25}
+.logo .name-ar{display:none;font-family:Cairo,sans-serif;font-size:13px;letter-spacing:0}
+.rtl .logo .name-en{display:none}
+.rtl .logo .name-ar{display:block}
+nav a,header button{color:var(--ink-soft);text-decoration:none}
+nav a:hover,footer a:hover{color:var(--copper)}
+button{border-color:var(--line);color:var(--ink)}
+button:hover{border-color:var(--copper);color:var(--copper)}
+.hero{background:linear-gradient(90deg,rgba(25,34,41,.88),rgba(34,43,50,.62),rgba(34,43,50,.12)),url("assets/sinai-landscape.jpg") center/cover,var(--ink-soft);color:#fff}
+.hero label,.section>label,.digital label{color:#D8B99D}
+.hero h1{color:#fff;white-space:nowrap}
+.hero h3{color:#F1F0EC}
+.hero p{color:#E0E3E4}
+.button{background:var(--copper);color:#fff;border:1px solid var(--copper)}
+.button:hover{background:#795B43;color:#fff;border-color:#795B43}
+.section h2,.digital h2{color:var(--ink)}
+.muted,.lead{color:var(--muted)}
+.stats{border-top:1px solid var(--line)}
+.stats b{color:var(--copper)}
+.stats span{color:var(--muted)}
+.dark{background:var(--night);color:#F7F6F2}
+.dark h2,.digital h2{color:#F7F6F2}
+.timeline{border-top-color:#ffffff30}
+.timeline article{border-bottom-color:#ffffff30}
+.timeline time{color:#D8B99D}
+.timeline p,.cards p,.four p{color:#C0C7CC}
+.cards article{background:var(--surface);border:1px solid #E5E3DE}
+.cards article small{color:var(--copper)}
+.cards h3{color:var(--ink)}
+.cards p{color:var(--muted)}
+.cards em{color:var(--copper);font-weight:600}
+.photo{background:linear-gradient(135deg,#465563,#9A7657,#222B32)}
+.p2{background:linear-gradient(135deg,#687783,#C4B7A8,#465563)}
+.p3{background:linear-gradient(135deg,#303B44,#9A7657,#68737B)}
+.p4{background:linear-gradient(135deg,#465563,#B18C6C,#222B32)}
+.digital{background:var(--night-soft);color:#F7F6F2}
+.digital p{color:#D0D5D8}
+.digital li{border-bottom-color:#ffffff30}
+.digital li span{color:#C0C7CC}
+.rows{border-top-color:var(--line)}
+.rows p{border-bottom-color:var(--line)}
+.rows b{color:var(--ink)}
+.rows span{color:var(--muted)}
+.pale{background:var(--surface-soft)}
+.four>div{border-top-color:var(--copper-light)}
+.four b{color:var(--copper)}
+.four p{color:var(--muted)}
+.gallery div{background:linear-gradient(135deg,#465563,#9A7657,#222B32)}
+.gallery div:first-child{background:linear-gradient(135deg,#222B32,#465563,#9A7657)}
+.gallery div:nth-child(2){background:linear-gradient(135deg,#687783,#B18C6C,#303B44)}
+.gallery div:nth-child(3){background:linear-gradient(135deg,#465563,#C4B7A8,#222B32)}
+.contact-form label{color:#D8B99D}
+.contact-form input,.contact-form textarea{border-color:#ffffff55;background:#ffffff0b;color:#fff}
+.contact-form input:focus,.contact-form textarea:focus{outline:1px solid var(--copper-light);border-color:var(--copper-light)}
+.contact-form .button{background:var(--copper);color:#fff}
+#contact-status{color:#E2CBB7}
+.links{border-top-color:#ffffff40}
+.links small{color:#C0C7CC}
+footer{background:var(--page);color:var(--muted)}
+footer a{color:var(--ink-soft)}
+.rtl .hero h1{white-space:nowrap}
+@media(max-width:800px){
+  nav{background:var(--page);border-bottom:1px solid var(--line)}
+  .hero h1{font-size:clamp(40px,9vw,72px)}
+}
+@media(max-width:520px){
+  .logo{gap:7px}
+  .logo .name-en,.logo .name-ar{font-size:10px}
+  .logo small{font-size:6px}
+  .hero h1{font-size:clamp(34px,9vw,52px)}
+}
