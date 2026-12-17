@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة إدارة الموقع | Dr. Hesham Hussein</title>
+<style>
+:root{--green:#203c31;--gold:#c8a76d;--paper:#f7f5ef;--ink:#1d2c24}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 Arial,sans-serif}
+header{background:var(--green);color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}header b{font-size:18px}header a{color:#f0d8a9}
+main{max-width:1200px;margin:28px auto;padding:0 18px}.panel{background:white;border:1px solid #e4e0d6;border-radius:12px;padding:20px;margin-bottom:18px}
+h1{font-size:25px;margin:0 0 5px}h2{font-size:18px;margin:0 0 12px}.muted{color:#6d786f;font-size:13px}
+input,textarea,button{font:inherit}input[type=text],input[type=password],textarea{width:100%;padding:11px;border:1px solid #d8d8d0;border-radius:7px;background:#fff;color:#203c31}
+button{border:0;border-radius:7px;background:var(--green);color:white;padding:10px 17px;cursor:pointer}button.secondary{background:#e9e6dd;color:#203c31}button:disabled{opacity:.5;cursor:wait}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row input{flex:1;min-width:240px}.status{margin-top:10px;font-size:13px}.ok{color:#18734a}.err{color:#b3261e}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button.active{background:var(--gold);color:#203c31}
+#preview{width:100%;height:680px;border:1px solid #d8d8d0;border-radius:8px;background:white}
+textarea{min-height:420px;direction:ltr;text-align:left;font:13px/1.5 ui-monospace,monospace;white-space:pre;tab-size:2}
+.hidden{display:none!important}.notice{background:#f5f0e5;border-right:4px solid var(--gold);padding:10px 13px;font-size:13px}
+label{display:block;margin:10px 0 5px;font-weight:bold;font-size:13px}
+@media(max-width:650px){header{align-items:flex-start;flex-direction:column}#preview{height:560px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header><div><b>لوحة إدارة الموقع</b><div style="font-size:12px;color:#d8e0d8">Dr. Hesham Hussein · Archaeology Portfolio</div></div><a href="./index.html" target="_blank">عرض الموقع ↗</a></header>
+<main>
+<section class="panel">
+<h1>مرحبًا بك في لوحة الإدارة</h1>
+<p class="muted">تتيح لك هذه النسخة تعديل محتوى الموقع بصريًا، وتعديل التصميم، ورفع الصور إلى مستودع GitHub. تظل الاستضافة مجانية على GitHub Pages.</p>
+<div class="notice">تسجيل الدخول يتم من خلال GitHub. أنشئ Fine-grained Personal Access Token بصلاحية Contents: Read and write لهذا المستودع فقط. لا ترسل الرمز إلى أي شخص، ولا تضعه داخل ملفات الموقع.</div>
+<label for="token">رمز الوصول الشخصي من GitHub</label>
+<div class="row"><input id="token" type="password" autocomplete="off" placeholder="github_pat_…"><button id="connect">اتصال بـ GitHub</button></div>
+<p class="muted">إنشاء رمز محدود الصلاحيات: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub Fine-grained tokens</a>. اختر المستودع hesham-archaeology-portfolio فقط، ثم Contents: Read and write.</p>
+<div id="connection" class="status">غير متصل</div>
+</section>
+<div id="workspace" class="hidden">
+<section class="panel">
+<h2>محرر الموقع</h2>
+<p class="muted">في المعاينة، انقر على النص الذي تريد تغييره ثم اكتب مباشرة. بعد الانتهاء اضغط «حفظ المحتوى» لنشر التغييرات على الموقع.</p>
+<div class="row" style="margin:12px 0"><button id="savePage">حفظ المحتوى على الموقع</button><button class="secondary" id="reloadPreview">إلغاء التعديلات وإعادة التحميل</button></div>
+<iframe id="preview" title="معاينة قابلة للتحرير" src="./index.html"></iframe>
+<div id="pageStatus" class="status"></div>
+</section>
+<section class="panel">
+<h2>التصميم والألوان والخطوط</h2>
+<p class="muted">يمكن تعديل ملف CSS مباشرة. حافظ على الأقواس والفواصل المنقوطة حتى لا يتعطل تنسيق الموقع.</p>
+<textarea id="cssEditor" spellcheck="false"></textarea>
+<div class="row"><button id="saveCss">حفظ التصميم</button><button class="secondary" id="reloadCss">إعادة تحميل النسخة المنشورة</button></div>
+<div id="cssStatus" class="status"></div>
+</section>
+<section class="panel">
+<h2>رفع الصور والوسائط</h2>
+<p class="muted">اختر صورة لرفعها إلى مجلد assets داخل المستودع. بعد الرفع استخدم مسار الصورة في التصميم أو محتوى الصفحة. لا ترفع صورًا أو إحداثيات لمواقع أثرية حساسة دون تصريح.</p>
+<input id="media" type="file" accept="image/*">
+<div class="row" style="margin-top:12px"><button id="upload">رفع الصورة إلى الموقع</button></div>
+<div id="mediaStatus" class="status"></div>
+</section>
+</div>
+</main>
+<script>
+const REPO="hechamhusein/hesham-archaeology-portfolio",BRANCH="main";
+let token="",indexSha="",cssSha="";
+const $=id=>document.getElementById(id);
+function say(id,msg,ok=false){$(id).textContent=msg;$(id).className="status "+(ok?"ok":"err")}
+function b64utf8(s){const bytes=new TextEncoder().encode(s);let bin="";for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(bin)}
+function decode64(s){const bin=atob(s.replace(/\n/g,""));const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return new TextDecoder().decode(bytes)}
+async function api(path,opts={}){const res=await fetch("https://api.github.com/repos/"+REPO+"/contents/"+path,{...opts,headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28",...(opts.headers||{})}});const data=await res.json();if(!res.ok)throw new Error(data.message||"GitHub API error "+res.status);return data}
+async function loadFile(path){const d=await api(path);return {content:decode64(d.content),sha:d.sha}}
+async function saveFile(path,content,sha,message){const d=await api(path,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,content:b64utf8(content),sha,branch:BRANCH})});return d.content.sha}
+async function connect(){token=$("token").value.trim();if(!token){say("connection","أدخل رمز GitHub أولًا.");return}say("connection","جارٍ التحقق من الصلاحيات…");$("connect").disabled=true;try{await api("");const [h,c]=await Promise.all([loadFile("index.html"),loadFile("styles.css")]);indexSha=h.sha;cssSha=c.sha;$("cssEditor").value=c.content;$("workspace").classList.remove("hidden");sessionStorage.setItem("portfolio_admin_token",token);say("connection","تم الاتصال بالمستودع بنجاح. يمكنك بدء التعديل.",true)}catch(e){token="";say("connection","تعذر الاتصال: "+e.message)}finally{$("connect").disabled=false}}
+$("connect").addEventListener("click",connect);
+$("savePage").addEventListener("click",async()=>{try{const frame=$("preview"),doc=frame.contentDocument;if(!doc)throw new Error("تعذرت قراءة المعاينة");doc.querySelectorAll("[contenteditable]").forEach(el=>el.removeAttribute("contenteditable"));const html="<!doctype html>\n"+doc.documentElement.outerHTML;const sha=await saveFile("index.html",html,indexSha,"Update portfolio page content from admin");indexSha=sha;say("pageStatus","تم حفظ المحتوى في GitHub. سيظهر على الموقع بعد اكتمال النشر.",true);setTimeout(()=>{$("reloadPreview").click()},1800)}catch(e){say("pageStatus","فشل الحفظ: "+e.message)}});
+function enableEditing(){try{const doc=$("preview").contentDocument;if(!doc)return;doc.querySelectorAll("h1,h2,h3,p,span,a,label,small,em,time,li,b").forEach(el=>{if(el.textContent.trim()&&!el.closest("script,style,nav button")){el.setAttribute("contenteditable","true");el.style.outline="1px dashed rgba(200,167,109,.0)";el.addEventListener("focus",()=>el.style.outline="1px dashed #c8a76d");el.addEventListener("blur",()=>el.style.outline="1px dashed rgba(200,167,109,.0)")}})}catch(e){say("pageStatus","لم يمكن تفعيل التحرير البصري: "+e.message)}}
+$("preview").addEventListener("load",enableEditing);
+$("reloadPreview").addEventListener("click",()=>{$("preview").src="./index.html?adminpreview="+Date.now();say("pageStatus","تم إلغاء التعديلات غير المحفوظة.")});
+$("saveCss").addEventListener("click",async()=>{try{cssSha=await saveFile("styles.css",$("cssEditor").value,cssSha,"Update portfolio design from admin");say("cssStatus","تم حفظ التصميم في GitHub.",true)}catch(e){say("cssStatus","فشل الحفظ: "+e.message)}});
+$("reloadCss").addEventListener("click",async()=>{try{const c=await loadFile("styles.css");cssSha=c.sha;$("cssEditor").value=c.content;say("cssStatus","تمت استعادة نسخة GitHub المنشورة.",true)}catch(e){say("cssStatus",e.message)}});
+$("upload").addEventListener("click",async()=>{const f=$("media").files[0];if(!f){say("mediaStatus","اختر صورة أولًا.");return}if(f.size>5*1024*1024){say("mediaStatus","حجم الصورة أكبر من 5 ميجابايت. اختر صورة أصغر.");return}try{const ext=(f.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");const safe=(f.name.replace(/\.[^.]+$/,"").toLowerCase().replace(/[^a-z0-9-_]+/g,"-").replace(/^-+|-+$/g,"").slice(0,45)||"image");const path="assets/"+safe+"-"+Date.now()+"."+ext;const bytes=new Uint8Array(await f.arrayBuffer());let bin="";for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode(...bytes.subarray(i,i+0x8000));const res=await fetch("https://api.github.com/repos/"+REPO+"/contents/"+path,{method:"PUT",headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"},body:JSON.stringify({message:"Upload portfolio media "+f.name,content:btoa(bin),branch:BRANCH})});const d=await res.json();if(!res.ok)throw new Error(d.message||"Upload failed");say("mediaStatus","تم رفع الصورة. مسارها: "+path,true)}catch(e){say("mediaStatus","فشل رفع الصورة: "+e.message)}});
+</script>
+</body></html>
